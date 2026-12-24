@@ -653,7 +653,7 @@ const FL=(()=>{const c=$('#flu'),g=c.getContext('2d',{alpha:false});let W0=0,H1=
   [u,v,u2,v2,p,p2,dv]=Array.from({length:7},()=>F(vw*vh));[a,b,a2,b2]=Array.from({length:4},()=>F(dw*dh));c.width=dw;c.height=dh;im=g.createImageData(dw,dh);px=new Uint32Array(im.data.buffer);ciz()};
  /* gündüz ve gece renkleri; N 0 gündüz, 1 gece */
  let N=gece?1:0;const R3=(x,y)=>x+(y-x)*N;
- function ciz(){const r0=R3(188,20),g0=R3(229,38),b0=R3(240,74),r1=R3(-74,30),g1=R3(-45,58),b1=R3(-12,102),R=R3(255,104),G=R3(255,146),B=R3(255,220);for(let n=0;n<px.length;n++){const f=X[Math.min(1024,b[n]*147|0)],w=X[Math.min(1024,a[n]*175|0)],m=1-w;px[n]=0xff000000|(B*w+(b0+b1*f)*m+.5)<<16|(G*w+(g0+g1*f)*m+.5)<<8|(R*w+(r0+r1*f)*m+.5)}g.putImageData(im,0,0)}
+ function ciz(){const r0=R3(188,20),g0=R3(229,38),b0=R3(240,74),r1=R3(-72,30),g1=R3(-26,58),b1=R3(-16,102),R=R3(240,104),G=R3(252,146),B=R3(255,220);for(let n=0;n<px.length;n++){const f=X[Math.min(1024,b[n]*147|0)],w=X[Math.min(1024,a[n]*175|0)],m=1-w;px[n]=0xff000000|(B*w+(b0+b1*f)*m+.5)<<16|(G*w+(g0+g1*f)*m+.5)<<8|(R*w+(r0+r1*f)*m+.5)}g.putImageData(im,0,0)}
  /* yumuşak damla: G ızgarasına (x,y) çevresinde s kadar ekler */
  const drop=(G,w,h,x,y,k,s,G2,s2)=>{const R=Math.sqrt(4.8/k)*h,cx=x/H1*h-.5,cy=y/H1*h-.5,x0=Math.max(0,Math.ceil(cx-R)),x1=Math.min(w-1,cx+R|0),y0=Math.max(0,Math.ceil(cy-R)),y1=Math.min(h-1,cy+R|0),e=k/h/h,ex=[];for(let i=x0;i<=x1;i++)ex.push(Math.exp(-((i-cx)**2)*e));
   for(let j=y0;j<=y1;j++){const ey=Math.exp(-((j-cy)**2)*e);for(let i=x0,n=j*w+x0;i<=x1;i++,n++){const t=ex[i-x0]*ey;G[n]+=s*t;if(G2)G2[n]+=s2*t}}};
