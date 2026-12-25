@@ -40,11 +40,11 @@ p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .il{left:20.339%;top:16.935%;width:12.203%}.ir{left:71.525%;top:16.129%;width:12.203%}
 .b1,.b2,.b3{opacity:0}
 .yan{inset:0;opacity:0;background:radial-gradient(ellipse 15% 11.500% at 33% 58%,#f2566e8c 0,#f2566e47 45%,#f2566e00 100%),radial-gradient(ellipse 14% 11.500% at 69% 58%,#f2566e8c 0,#f2566e47 45%,#f2566e00 100%),radial-gradient(ellipse 6% 4.500% at 51.300% 56.500%,#f2566e59 0,#f2566e00 100%);mix-blend-mode:multiply}
-.eb,.brows{transition:scale .22s cubic-bezier(.3,1.6,.5,1),translate .22s cubic-bezier(.3,1.6,.5,1),opacity .14s}.sas .brows{translate:0 -13%}.sas .pout{scale:.8 .94}
+.eb,.brows{transition:scale .22s cubic-bezier(.3,1.6,.5,1),translate .22s cubic-bezier(.3,1.6,.5,1),opacity .14s}.sas .brows{translate:0 -13%}
 .brows{left:27.154%;top:36.647%;width:48.408%;aspect-ratio:517/92}.brows img{left:0;top:0;width:100%;transition:rotate .2s cubic-bezier(.3,1.4,.5,1),translate .2s cubic-bezier(.3,1.4,.5,1)}.kl{transform-origin:3.7% 38%}.kr{transform-origin:96.1% 36%}.mad .kl{rotate:3.2deg;translate:.4% 2%}.mad .kr{rotate:-3.2deg;translate:0 1.5%}.mb{left:46.348%;top:34.962%;width:9.738%}
 .pout,.mm{left:39.232%;top:59.73%;width:23.97%}
 .mb,.mm{opacity:0}
-.pout,.mb,.mm{transition:opacity .14s,scale .2s}.mad .mb,.mad .mm{opacity:1}
+.pout,.mb,.mm{transition:opacity .14s}.mad .mb,.mad .mm{opacity:1}
 .view{position:fixed;inset:0;z-index:3;overflow-y:auto;pointer-events:none;animation:in .5s .12s both}.view[hidden]{display:none}.view>*{pointer-events:auto}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 body{--sw:min(33vw,26vh,226px);--st:44%}
@@ -447,11 +447,15 @@ function head(host,label){
  /* uykusu gelir: gözler bir süre kapanır, ağız olduğu gibi kalır */
  h.esne=()=>{if(still){h.lid(h.dn());return}h.lid(1);setTimeout(()=>h.lid(2),200);setTimeout(()=>h.lid(1),1250);setTimeout(()=>h.lid(h.dn()),1400);h.nm=h.next=performance.now()+3200};
  /* ağız ara sıra hafifçe kıpırdar: büzer, bir yana kaydırır ya da dudağını bastırır */
- const MO=[[{},{scale:'.86 1.07',offset:.3},{scale:'.86 1.07',offset:.6},{}],
-  [{},{translate:'5% -2%',rotate:'-4deg',scale:'.95 1',offset:.3},{translate:'5% -2%',rotate:'-4deg',scale:'.95 1',offset:.68},{}],
-  [{},{translate:'-5% -2%',rotate:'4deg',scale:'.95 1',offset:.3},{translate:'-5% -2%',rotate:'4deg',scale:'.95 1',offset:.68},{}],
-  [{},{scale:'1.07 .84',offset:.25},{scale:'.97 1.04',offset:.6},{}]];let mk=-1;
- h.mouth=(k,ms)=>{if(b.classList.contains('mad'))return;if(k==null){do k=Math.random()*MO.length|0;while(k==mk)}mk=k;const O={translate:'0% 0%',rotate:'0deg',scale:'1 1',easing:'ease-in-out'};return q('.pout').animate(MO[k].map(f=>({...O,...f})),ms||950+Math.random()*350)};
+ /* [x%, y%, açı, en, boy]; her kare elle çizilir: animate() ağzı ayrı katmana alıp bulanıklaştırıyordu */
+ const N0=[0,0,0,1,1],MO=[[[0,N0],[.3,[0,0,0,.86,1.07]],[.6,[0,0,0,.86,1.07]],[1,N0]],
+  [[0,N0],[.3,[5,-2,-4,.95,1]],[.68,[5,-2,-4,.95,1]],[1,N0]],
+  [[0,N0],[.3,[-5,-2,4,.95,1]],[.68,[-5,-2,4,.95,1]],[1,N0]],
+  [[0,N0],[.25,[0,0,0,1.07,.84]],[.6,[0,0,0,.97,1.04]],[1,N0]]];let mk=-1,sk=0;
+ h.mouth=(k,ms)=>{if(b.classList.contains('mad'))return;if(k==null){do k=Math.random()*MO.length|0;while(k==mk)}mk=k;h.mo={k,t:performance.now(),ms:ms||950+Math.random()*350}};
+ h.agiz=(now,x,y)=>{let v=N0;if(h.mo){const p=Math.max(0,(now-h.mo.t)/h.mo.ms);if(p>=1)h.mo=null;else{const K=MO[h.mo.k];let i=0;while(p>K[i+1][0])i++;const u=(p-K[i][0])/(K[i+1][0]-K[i][0]),e=u*u*(3-2*u);v=K[i][1].map((a,n)=>a+(K[i+1][1][n]-a)*e)}}
+  sk+=((b.classList.contains('sas')?1:0)-sk)*.2;if(sk<.002)sk=0;
+  q('.pout').style.transform=`translate(${x+v[0]}%,${y+v[1]}%) rotate(${v[2]}deg) scale(${v[3]*(1-.2*sk)},${v[4]*(1-.06*sk)})`;q('.mm').style.transform=`translate(${x}%,${y}%)`};
  h.nm=2600;
  /* şaşırır: gözler büyür, kaşlar kalkar, sağa sola bakınır */
  h.sas=()=>{b.classList.add('sas');h.lid(0);h.gz=performance.now();clearTimeout(h.st);h.st=setTimeout(()=>{b.classList.remove('sas');h.blink()},1900)};
@@ -473,7 +477,7 @@ function look(h,now){
  h.x+=(tx-h.x)*hz;h.y+=(ty-h.y)*hz;const{x,y}=h;
  h.q('.il').style.transform=`translate(${x*38}%,${y*11}%)`;h.q('.ir').style.transform=`translate(${x*38}%,${y*11}%)`;
  h.b.style.transform=`translate(${x*.7}%,${y*.5+Math.sin(now/1300)*.35}%) rotate(${x*.7}deg)`;
- for(const m of['.pout','.mm'])h.q(m).style.transform=`translate(${x*.6}%,${y*1}%)`;
+ h.agiz(now,x*.6,y);
  if(now>h.nm&&!still){if(!h.dn())h.mouth();h.nm=now+3800+Math.random()*3800}
  if(now>h.next&&!still){h.blink();h.next=now+2400+Math.random()*3200}}
 
